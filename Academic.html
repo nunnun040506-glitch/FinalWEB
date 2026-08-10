@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SETEC Institute - Home</title>
+
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <link rel="stylesheet" href="setecstyle.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7f5;
+            color: #333;
+        }
+
+        .bg-custom-green {
+            background-color: #09a220 !important;
+        }
+
+        /* --- Image & Card Hover Effects --- */
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12) !important;
+        }
+
+        /* Image Zoom Wrapper */
+        .img-hover-container {
+            overflow: hidden;
+            display: inline-block;
+            border-radius: 8px;
+        }
+
+        .img-hover-container img,
+        .img-hover-scale {
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease;
+        }
+
+        /* Scale image on hover */
+        .hover-card:hover img,
+        .img-hover-container:hover img,
+        a:hover .img-hover-scale {
+            transform: scale(1.08);
+            cursor: pointer;
+        }
+
+        /* --- Dropdown Hover Behavior (Desktop) --- */
+        @media (min-width: 992px) {
+            .navbar-nav .nav-item.dropdown:hover > .dropdown-menu {
+                display: block;
+            }
+
+            .dropdown-submenu:hover > .dropdown-menu {
+                display: block;
+            }
+
+            .navbar-nav .dropdown-menu {
+                margin-top: 0;
+            }
+
+            .menu-toggle-btn {
+                display: none !important;
+            }
+        }
+
+        /* --- Multilevel Dropdown Submenu --- */
+        .dropdown-submenu {
+            position: relative;
+        }
+
+        .dropdown-submenu .dropdown-menu {
+            top: 0;
+            left: 100%;
+            margin-top: -1px;
+        }
+
+        .dropdown-submenu > a::after {
+            content: "\f105";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            float: right;
+            margin-left: 0.5rem;
+        }
+
+        /* --- Mobile Rules --- */
+        @media (max-width: 991px) {
+            .navbar-toggler .fa-xmark {
+                display: none;
+            }
+
+            .navbar-toggler:not(.collapsed) .fa-bars {
+                display: none;
+            }
+
+            .navbar-toggler:not(.collapsed) .fa-xmark {
+                display: inline-block;
+            }
+
+            .navbar-nav .dropdown-menu {
+                background-color: transparent !important;
+                border: none !important;
+                padding-left: 1.5rem;
+                box-shadow: none !important;
+            }
+
+            .navbar-nav .dropdown-item {
+                color: rgba(255, 255, 255, 0.75) !important;
+                font-size: 0.88rem;
+                padding: 0.4rem 0;
+            }
+
+            .navbar-nav .dropdown-item:hover,
+            .navbar-nav .dropdown-item:focus {
+                background-color: transparent !important;
+                color: #ffffff !important;
+            }
+
+            .dropdown-submenu .dropdown-menu {
+                position: static !important;
+                float: none;
+                padding-left: 1rem !important;
+            }
+
+            /* Display open submenu on mobile */
+            .dropdown-submenu.show > .dropdown-menu {
+                display: block !important;
+            }
+        }
+
+        .mobile-search-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            z-index: 1050;
+        }
+
+        /* Footer Banner Text styling */
+        .footer-banner-text {
+            font-size: 1.75rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <header class="bg-white py-2 px-3 px-lg-5 shadow-sm position-relative">
+        <div class="container-fluid d-flex align-items-center justify-content-between p-0">
+            <div class="d-flex align-items-center gap-3">
+                <a href="Home.html" class="text-decoration-none">
+                    <img src="setec.png" alt="SETEC Logo" style="height: 50px;" class="img-fluid">
+                </a>
+
+                <button class="navbar-toggler menu-toggle-btn border-0 p-0 text-dark fs-3 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <form class="d-none d-lg-flex ms-1" role="search">
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-light border-end-0">
+                            <i class="fa-solid fa-magnifying-glass text-muted fs-6"></i>
+                        </span>
+                        <input class="form-control bg-light border-start-0" type="search" placeholder="Search..." aria-label="Search" style="max-width: 140px;">
+                        <button class="btn text-white bg-custom-green fw-bold text-uppercase" type="submit">Search</button>
+                    </div>
+                </form>
+
+                <button class="btn text-dark d-lg-none p-1 border-0 fs-4" type="button" data-bs-toggle="collapse" data-bs-target="#mobileSearchBox" aria-expanded="false" aria-controls="mobileSearchBox">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="collapse mobile-search-dropdown d-lg-none" id="mobileSearchBox">
+            <div class="bg-white p-2 border-bottom shadow-sm d-flex justify-content-end">
+                <div style="max-width: 300px;" class="w-100">
+                    <input class="form-control form-control-sm" type="search" placeholder="Search ..." aria-label="Search">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-lg bg-custom-green navbar-dark py-0 px-3 px-lg-5">
+        <div class="container-fluid p-0">
+            <div class="collapse navbar-collapse" id="mobileNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-3 py-2 py-lg-0 w-100">
+
+                    <!-- SETEC INSTITUTE Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white fw-bold d-flex justify-content-between align-items-center" href="Home.html">
+                            SETEC INSTITUTE
+                        </a>
+                        <ul class="dropdown-menu shadow-sm">
+                            <li><a class="dropdown-item" href="Messagefrom.html">Message from director</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold d-flex justify-content-between align-items-center" href="Contact us.html">
+                            CONTACT US
+                        </a>
+                    </li>
+
+                    <!-- ACADEMIC Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white fw-bold d-flex justify-content-between align-items-center" href="Academic.html">
+                            ACADEMIC
+                        </a>
+                        <ul class="dropdown-menu shadow-sm">
+                            <li><a class="dropdown-item" href="asscoidegree.html">ASSOCIATE DEGREE</a></li>
+
+                            <!-- Submenu Bachelor Degree -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item d-flex justify-content-between align-items-center" href="bachlor degree.html">
+                                    BACHELOR DEGREE
+                                </a>
+                                <ul class="dropdown-menu shadow-sm">
+                                    <li><a class="dropdown-item" href="Management Information System.html">Management Information System</a></li>
+                                    <li><a class="dropdown-item" href="design.html">Design</a></li>
+                                    <li><a class="dropdown-item" href="bit bc.html">Business Information System</a></li>
+                                </ul>
+                            </li>
+
+                            <!-- Submenu Master Degree -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item d-flex justify-content-between align-items-center" href="Master Degree.html">
+                                    MASTER DEGREE
+                                </a>
+                                <ul class="dropdown-menu shadow-sm">
+                                    <li><a class="dropdown-item" href="master of information technology.html">Master of Information Technology</a></li>
+                                    <li><a class="dropdown-item" href="Mater-of-Design.html">Master of Design</a></li>
+                                </ul>
+                            </li>
+                            <li><a class="dropdown-item" href="Bridging Course.html">Bridging Course</a></li>
+                            <li><a class="dropdown-item" href="setec-e-learning.html">SETEC's E-Learning</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold d-flex justify-content-between align-items-center" href="internship.html">    
+                            INTERNSHIP
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold d-flex justify-content-between align-items-center" href="facilities.html">
+                            FACILITIES
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold" href="aboutus.html">ABOUT US</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold" href="Structure.html">STRUCTURE</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="container bg-white p-4 p-md-5 rounded-4 shadow-sm my-4" style="max-width: 900px;">
+        <div class="text-center mb-5">
+            <span class="badge bg-success bg-opacity-10 text-success fw-bold text-uppercase px-3 py-2 rounded-pill mb-3">
+                Academic Programs
+            </span>
+            <h1 class="fw-bold text-dark mb-2">
+                Advance Your Career with <br>
+                <span class="text-success">SETEC Institute</span>
+            </h1>
+            <p class="text-muted mx-auto" style="max-width: 650px; font-size: 0.95rem;">
+                Quality education designed to bridge the gap between theory and real-world applications.<br>
+                Build your future with our industry-focused academic programs.
+            </p>
+        </div>
+
+        <!-- Master Degrees Section -->
+        <div class="row g-4 mb-4">
+            <!-- MIT Card -->
+            <div class="col-md-6">
+                <a href="master of information technology.html" class="text-decoration-none text-dark">
+                    <div class="card hover-card h-100 border rounded-4 p-3 shadow-sm">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="me-3 img-hover-container">
+                                <img src="https://www.setecu.com/cache/widgetkit/gallery/5/2mis-78af9e6dd3.png" alt="Master of Information Technology Logo" style="max-height: 150px; width: auto;" class="img-fluid">
+                            </div>
+                            <div class="border-start ps-3">
+                                <h5 class="fw-bold text-primary mb-1">Master Degree in <br>Information Technology</h5>
+                                <small class="text-muted">Master of Information Technology</small>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- MID Card -->
+            <div class="col-md-6">
+                <a href="Mater-of-Design.html" class="text-decoration-none text-dark">
+                    <div class="card hover-card h-100 border rounded-4 p-3 shadow-sm">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="me-3 img-hover-container">
+                                <img src="https://www.setecu.com/cache/widgetkit/gallery/5/1design-3360d00c98.png" alt="Master of Design Logo" style="max-height: 130px; width: auto;" class="img-fluid">
+                            </div>
+                            <div class="border-start ps-3">
+                                <h5 class="fw-bold text-warning mb-1">Master Degree in <br>Design</h5>
+                                <small class="text-muted">Master of Design</small>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Master Description -->
+        <p class="text-muted text-center small mb-5 px-3">
+            Our programs are specially designed to fulfill the gap in the field of IT in Cambodia. The area of studies covered in this master degree are: Oracle database administration modules, Oracle Application Development modules, Advance Computer Network Design and Implementations modules and last but not least Business Management modules.
+        </p>
+
+        <!-- Area of Focus -->
+        <div class="mb-5">
+            <h6 class="text-success fw-bold text-uppercase small mb-3">Area of Focus</h6>
+            <div class="row g-3 text-center border rounded-4 p-3 bg-light">
+                <div class="col-6 col-md-3">
+                    <div class="p-2 hover-card rounded-3 bg-white border">
+                        <i class="bi bi-briefcase text-success fs-3 mb-2 d-block"></i>
+                        <span class="small fw-semibold text-secondary">Business Management</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-2 hover-card rounded-3 bg-white border">
+                        <i class="bi bi-database text-success fs-3 mb-2 d-block"></i>
+                        <span class="small fw-semibold text-secondary">Database Administration</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-2 hover-card rounded-3 bg-white border">
+                        <i class="bi bi-code-slash text-success fs-3 mb-2 d-block"></i>
+                        <span class="small fw-semibold text-secondary">Application Development</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-2 hover-card rounded-3 bg-white border">
+                        <i class="bi bi-diagram-3 text-success fs-3 mb-2 d-block"></i>
+                        <span class="small fw-semibold text-secondary">Networking Technology</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bachelor Degree Section -->
+        <a href="bachlor degree.html" class="text-decoration-none text-dark">
+            <div class="card hover-card border rounded-4 p-4 mb-5 shadow-sm">
+                <div class="row align-items-center">
+                    <div class="col-md-6 d-flex align-items-center mb-3 mb-md-0">
+                        <div class="bg-success text-white rounded-3 p-3 me-3">
+                            <i class="bi bi-mortarboard fs-1"></i>
+                        </div>
+                        <h4 class="fw-bold text-success mb-0">Bachelor Degree in <br>the Field of IT</h4>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i><span class="text-secondary small fw-semibold">Business Information Technology</span></li>
+                            <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i><span class="text-secondary small fw-semibold">Design</span></li>
+                            <li><i class="bi bi-check-lg text-success me-2"></i><span class="text-secondary small fw-semibold">Management Information System</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Foundation Year Courses -->
+        <div class="text-center mb-4">
+            <h5 class="fw-bold text-success mb-4">Foundation Year Courses</h5>
+            <div class="row justify-content-center g-4 mb-4">
+
+                <!-- Design -->
+                <div class="col-4 col-md-3">
+                    <a href="design.html" class="text-decoration-none d-block card hover-card border-0 bg-transparent h-100">
+                        <div class="img-hover-container">
+                            <img src="https://www.setecu.com/cache/widgetkit/gallery/5/1design-3360d00c98.png" alt="DESIGN" class="img-fluid p-3 img-hover-scale" style="max-height: 100%; object-fit: contain;">
+                        </div>
+                        <h6 class="fw-bold text-warning mb-1">Design</h6>
+                        <small class="text-muted d-block" style="font-size: 0.75rem;">Foundation Year Course</small>
+                    </a>
+                </div>
+
+                <!-- MIS -->
+                <div class="col-4 col-md-3">
+                    <a href="Management Information System.html" class="text-decoration-none d-block card hover-card border-0 bg-transparent h-100">
+                        <div class="img-hover-container">
+                            <img src="https://www.setecu.com/cache/widgetkit/gallery/5/2mis-78af9e6dd3.png" alt="MIS" class="img-fluid p-3 img-hover-scale" style="max-height: 100%; object-fit: contain;">
+                        </div>
+                        <h6 class="fw-bold text-primary mb-1">MIS</h6>
+                        <small class="text-muted d-block" style="font-size: 0.75rem;">Foundation Year Course</small>
+                    </a>
+                </div>
+
+                <!-- BIT -->
+                <div class="col-4 col-md-3">
+                    <a href="bit bc.html" class="text-decoration-none d-block card hover-card border-0 bg-transparent h-100">
+                        <div class="img-hover-container">
+                            <img src="https://www.setecu.com/cache/widgetkit/gallery/5/3bit-fd47460e18.png" alt="BIT" class="img-fluid p-3 img-hover-scale" style="max-height: 100%; object-fit: contain;">
+                        </div>
+                        <h6 class="fw-bold text-danger mb-1">BIT</h6>
+                        <small class="text-muted d-block" style="font-size: 0.75rem;">Foundation Year Course</small>
+                    </a>
+                </div>
+
+            </div>
+            <p class="text-muted small px-3">
+                Foundation Year Course (FYC) program is a part of Bachelor degree course. Therefore, in order to attain a Bachelor degree, first year students have to complete FYC which is offered for one academic year.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-custom-green text-white mt-auto pt-3 pb-2">
+        <div class="text-center py-2 mb-2">
+            <h2 class="footer-banner-text m-0">Excellent Tertiary Education 2014</h2>
+        </div>
+
+        <div class="container px-3 px-lg-5">
+            <div class="row">
+                <!-- Follow Us -->
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold mb-3 small text-uppercase">FOLLOW US</h6>
+                    <div class="d-flex gap-2">
+                        <a href="https://www.facebook.com/share/18bnV7jSqN/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; font-size: 0.75rem;">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://youtube.com/@setecinstitute7131?si=fY9OnrxD4KfbiHPn" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; font-size: 0.75rem;">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Our Services -->
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold mb-3 small text-uppercase">OUR SERVICES</h6>
+                    <ul class="list-unstyled mb-0" style="font-size: 0.8rem;">
+                        <li class="mb-1"><a href="foundation-year.html" class="text-white-50 text-decoration-none"><a>FOUNDATION YEAR</a></strong></a></li>
+                        <li class="mb-1"><a href="asscoidegree.html" class="text-white-50 text-decoration-none"><a>ASSOCIATE DEGREE</a></strong></li>
+                        <li class="mb-1"><a href="bachelor-degree.html" class="text-white-50 text-decoration-none"><a>BACHELOR DEGREE</a></strong></a></li>
+                        <li class="mb-1"><a href="Master Degree.html" class="text-white-50 text-decoration-none"><a>MASTER DEGREE</a></strong></a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Us -->
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold mb-3 small text-uppercase">CONTACT US</h6>
+                    <p class="mb-1 text-white-50" style="font-size: 0.8rem;"><p>Tel / Fax: 023 880612</p></strong></p>
+                    <p class="mb-1 text-white-50" style="font-size: 0.8rem;"><p>Mobile: 010 880612, 011 600619, 012 395190, 013 880612, 016 229514</p></strong></p>
+                    <p class="mb-1 text-white-50" style="font-size: 0.8rem;"><p>E-mail: info@setecu.com</p></strong></p>
+                    <p class="mb-1 text-white-50" style="font-size: 0.8rem;"><p>Address: No. 86A, Street 110, Russian Federation Boulevard, Sangkat Teuk Laak I, Khan Toul Kork, Phnom Penh, Cambodia</p></strong></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.dropdown-submenu > a').forEach(function (element) {
+                element.addEventListener('click', function (e) {
+                    let parent = this.parentElement;
+                    let isMobile = window.innerWidth < 992;
+
+                    // On mobile screens, block navigation on the first tap to open the sub-menu dropdown
+                    if (isMobile) {
+                        if (!parent.classList.contains('show')) {
+                            e.preventDefault();
+                            e.stopPropagation();
+
+                            // Close sibling submenus
+                            let siblings = parent.parentElement.querySelectorAll('.dropdown-submenu');
+                            siblings.forEach(function (sibling) {
+                                if (sibling !== parent) {
+                                    sibling.classList.remove('show');
+                                }
+                            });
+
+                            parent.classList.add('show');
+                        }
+                        // Second tap on mobile will naturally open the page URL
+                    }
+                    // On desktop, hover CSS handles submenus, so clicking link works normally
+                });
+            });
+        });
+    </script>
+</body>
+</html>

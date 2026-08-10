@@ -1,0 +1,410 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1d2b24;
+    background: #ffffff;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.chart-hero {
+    position: relative;
+    padding: 90px 0 100px;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(255,255,255,0.18),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #006b32,
+            #00a844
+        );
+
+    color: white;
+}
+
+
+/* decorative circle */
+
+.chart-hero::after {
+    content: "";
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+
+    right: -80px;
+    bottom: -120px;
+}
+
+
+/* BREADCRUMB */
+
+.breadcrumb-custom {
+    font-size: 14px;
+    opacity: 0.85;
+    margin-bottom: 55px;
+}
+
+.breadcrumb-custom span {
+    margin: 0 10px;
+    opacity: 0.7;
+}
+
+
+/* HERO TEXT */
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-line {
+    width: 55px;
+    height: 4px;
+
+    background: #ffffff;
+
+    margin-bottom: 25px;
+}
+
+.small-title {
+    font-size: 14px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+.hero-content h1 {
+    font-size: 58px;
+    font-weight: 700;
+
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    font-size: 19px;
+    line-height: 1.7;
+
+    opacity: 0.9;
+}
+
+
+/* =========================================
+   CHART AREA
+========================================= */
+
+.chart-area {
+    padding: 100px 0;
+    background: #f7fbf8;
+}
+
+
+/* SECTION HEADING */
+
+.section-heading {
+    max-width: 700px;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: #009b45;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    font-weight: 700;
+
+    margin: 12px 0 15px;
+}
+
+.section-heading p {
+    color: #66736c;
+    font-size: 17px;
+}
+
+
+/* =========================================
+   CHART CARD
+========================================= */
+
+.chart-card {
+
+    background: white;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 45px rgba(0, 70, 35, 0.10);
+
+    overflow: hidden;
+
+    border: 1px solid #e5eee8;
+}
+
+
+/* CARD HEADER */
+
+.chart-card-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 30px 35px;
+
+    border-bottom: 1px solid #e8eee9;
+}
+
+.chart-label {
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: #00a548;
+}
+
+.chart-card-header h3 {
+
+    font-size: 25px;
+
+    margin-top: 8px;
+
+    font-weight: 700;
+}
+
+
+/* VIEW BUTTON */
+
+.zoom-btn {
+
+    text-decoration: none;
+
+    color: #ffffff;
+
+    background: #009b45;
+
+    padding: 12px 20px;
+
+    border-radius: 30px;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+.zoom-btn:hover {
+
+    background: #006f32;
+
+    transform: translateY(-2px);
+
+    color: white;
+}
+
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.chart-image-wrapper {
+
+    padding: 45px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(0,160,70,0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0,160,70,0.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 30px 30px;
+}
+
+
+.chart-image-wrapper img {
+
+    width: 100%;
+
+    max-width: 1050px;
+
+    height: auto;
+
+    display: block;
+
+    margin: auto;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.08);
+}
+
+
+/* =========================================
+   INFO SECTION
+========================================= */
+
+.info-section {
+
+    padding: 80px 0;
+
+    background: #ffffff;
+}
+
+
+.info-box {
+
+    position: relative;
+
+    padding: 35px;
+
+    height: 100%;
+
+    border: 1px solid #e4ebe6;
+
+    border-radius: 15px;
+
+    background: #ffffff;
+
+    transition: 0.3s;
+}
+
+
+.info-box:hover {
+
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 15px 35px rgba(0,80,40,0.10);
+
+    border-color: #9ed8b6;
+}
+
+
+.info-number {
+
+    color: #00a548;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    margin-bottom: 20px;
+}
+
+
+.info-box h4 {
+
+    font-size: 22px;
+
+    margin-bottom: 12px;
+}
+
+
+.info-box p {
+
+    color: #68756e;
+
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+
+    background: #073d25;
+
+    color: white;
+
+    padding: 30px 0;
+
+    text-align: center;
+}
+
+.footer p {
+    margin: 0;
+
+    font-size: 14px;
+
+    opacity: 0.8;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .chart-hero {
+        padding: 60px 0 70px;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .chart-area {
+        padding: 60px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .chart-card-header {
+        display: block;
+    }
+
+    .zoom-btn {
+        display: inline-block;
+        margin-top: 20px;
+    }
+
+    .chart-image-wrapper {
+        padding: 20px;
+    }
+
+    .info-section {
+        padding: 60px 0;
+    }
+}

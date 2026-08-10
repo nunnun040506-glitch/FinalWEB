@@ -1,0 +1,384 @@
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #087443;
+    --dark-green: #04552f;
+    --light-green: #edf8f2;
+    --text: #17251e;
+    --gray: #68756e;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: #ffffff;
+}
+
+section {
+    overflow: hidden;
+}
+
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.page-header {
+    background:
+        linear-gradient(
+            120deg,
+            #04552f,
+            #087443
+        );
+
+    padding: 90px 0;
+    position: relative;
+}
+
+.page-header::after {
+    content: "";
+    position: absolute;
+
+    width: 400px;
+    height: 400px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    right: -150px;
+    top: -200px;
+}
+
+.page-label {
+    color: #bce8cf;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.page-header h1 {
+    color: white;
+    font-size: 60px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.page-header p {
+    color: rgba(255,255,255,0.8);
+    font-size: 19px;
+}
+
+
+/* =========================
+   INTRO
+========================= */
+
+.intro-section {
+    padding: 110px 0;
+}
+
+.section-label {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.intro-section h2 {
+    font-size: 43px;
+    line-height: 1.2;
+    margin: 15px 0 25px;
+}
+
+.intro-section h2 span {
+    color: var(--green);
+}
+
+.description {
+    color: var(--gray);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+
+/* =========================
+   QUICK INFO
+========================= */
+
+.quick-info {
+    display: flex;
+    gap: 30px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.info-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--light-green);
+    color: var(--green);
+
+    border-radius: 50%;
+
+    font-size: 19px;
+}
+
+.info-item strong {
+    display: block;
+    font-size: 15px;
+}
+
+.info-item small {
+    color: var(--gray);
+}
+
+
+/* =========================
+   COURSE IMAGE
+========================= */
+
+.course-image {
+    position: relative;
+    padding: 20px;
+}
+
+.course-image img {
+    width: 100%;
+    display: block;
+
+    position: relative;
+    z-index: 2;
+
+    border-radius: 5px;
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.15);
+}
+
+.image-decoration {
+    position: absolute;
+
+    width: 85%;
+    height: 90%;
+
+    background: var(--light-green);
+
+    right: 0;
+    bottom: 0;
+
+    border-radius: 8px;
+}
+
+
+/* =========================
+   COURSE SECTION
+========================= */
+
+.course-section {
+    background: #f7faf8;
+    padding: 110px 0;
+}
+
+.section-title {
+    max-width: 700px;
+    margin: auto;
+}
+
+.section-title h2 {
+    font-size: 42px;
+    margin: 12px 0;
+}
+
+.section-title h2 span {
+    color: var(--green);
+}
+
+.section-title p {
+    color: var(--gray);
+    line-height: 1.8;
+}
+
+
+/* =========================
+   SUBJECT CARD
+========================= */
+
+/* =========================
+   DESIGN COURSE
+========================= */
+
+.design-course {
+    padding: 100px 0;
+    background: #f7faf8;
+}
+
+.design-image {
+    position: relative;
+    padding: 20px;
+}
+
+.design-image::before {
+    content: "";
+
+    position: absolute;
+
+    width: 85%;
+    height: 90%;
+
+    left: 0;
+    bottom: 0;
+
+    background: #eaf6ef;
+
+    border-radius: 8px;
+}
+
+.design-image img {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    height: auto;
+
+    display: block;
+
+    border-radius: 6px;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+
+.design-course h2 {
+    font-size: 43px;
+    line-height: 1.2;
+    margin: 15px 0 25px;
+}
+
+.design-course h2 span {
+    color: var(--green);
+}
+
+.design-course p {
+    color: var(--gray);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+
+/* DESIGN INFO */
+
+.design-info {
+    display: flex;
+    gap: 35px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.design-info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.design-info-item > i {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--light-green);
+
+    color: var(--green);
+
+    border-radius: 50%;
+
+    font-size: 19px;
+}
+
+.design-info-item strong {
+    display: block;
+    font-size: 15px;
+}
+
+.design-info-item small {
+    display: block;
+    color: var(--gray);
+    font-size: 13px;
+}
+/* =========================
+   FOOTER
+========================= */
+footer {
+    background: #10241a;
+    padding: 40px 0;
+    color: white;
+}
+footer h4 {
+    font-size: 18px;
+}
+footer h4 span {
+    color: #65c995;
+}
+footer p {
+    color: #aebbb4;
+    font-size: 14px;
+}
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 991px) {
+    .course-image {
+        margin-top: 30px;
+    }
+    .intro-section h2 {
+        font-size: 36px;
+    }
+}
+@media (max-width: 768px) {
+    .page-header {
+        padding: 65px 0;
+    }
+    .page-header h1 {
+        font-size: 43px;
+    }
+    .intro-section,
+    .course-section {
+        padding: 70px 0;
+    }
+    .intro-section h2,
+    .section-title h2 {
+        font-size: 32px;
+    }
+    .quick-info {
+        gap: 20px;
+    }
+    .total-box {
+        padding: 35px 25px;
+    }
+    .total-icon {
+        display: none;
+    }
+}

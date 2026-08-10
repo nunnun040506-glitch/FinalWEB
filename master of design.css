@@ -1,0 +1,614 @@
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.design-hero {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+    background: #edf7f0;
+}
+
+
+/* Decorative circle */
+
+.design-hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 600px;
+    height: 600px;
+
+    border-radius: 50%;
+
+    background: rgba(22, 132, 71, 0.07);
+
+    right: -200px;
+    top: -180px;
+}
+
+
+/* Second shape */
+
+.design-hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background: rgba(22, 132, 71, 0.05);
+
+    left: -150px;
+    bottom: -100px;
+}
+
+
+/* =========================
+   HERO TEXT
+========================= */
+
+.design-text {
+    position: relative;
+    z-index: 2;
+}
+
+.design-eyebrow {
+    color: #168447;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 15px;
+}
+
+.design-line {
+    width: 55px;
+    height: 4px;
+
+    background: #168447;
+
+    margin-bottom: 25px;
+}
+
+.design-text h1 {
+    font-size: clamp(60px, 8vw, 110px);
+
+    line-height: 0.88;
+
+    font-weight: 300;
+
+    letter-spacing: -5px;
+
+    margin-bottom: 35px;
+}
+
+.design-text h1 span {
+    color: #168447;
+    font-weight: 800;
+}
+
+.design-description {
+    max-width: 550px;
+
+    color: #5d5d5d;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.design-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 14px 0;
+
+    color: #222;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    border-bottom: 2px solid #168447;
+}
+
+.design-btn span {
+    color: #168447;
+
+    font-size: 22px;
+
+    transition: 0.3s;
+}
+
+.design-btn:hover span {
+    transform: translateX(7px);
+}
+
+
+/* =========================
+   DESIGN CARD
+========================= */
+
+.design-card {
+
+    position: relative;
+
+    z-index: 2;
+
+    background: #168447;
+
+    color: white;
+
+    padding: 55px 45px;
+
+    min-height: 430px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: flex-end;
+
+    box-shadow: 20px 20px 0 rgba(22, 132, 71, 0.12);
+}
+
+.card-number {
+    position: absolute;
+
+    top: 30px;
+    right: 35px;
+
+    font-size: 50px;
+
+    font-weight: 200;
+
+    opacity: 0.3;
+}
+
+.design-card p {
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 20px;
+}
+
+.design-card h3 {
+    font-size: 42px;
+
+    line-height: 1.05;
+
+    font-weight: 700;
+
+    margin-bottom: 25px;
+}
+
+.card-line {
+    width: 45px;
+
+    height: 3px;
+
+    background: white;
+
+    margin-bottom: 18px;
+}
+
+.design-card small {
+    font-size: 12px;
+
+    letter-spacing: 1px;
+
+    opacity: 0.8;
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.design-about {
+    padding: 120px 0;
+
+    background: white;
+}
+
+.section-label {
+    color: #168447;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.design-about h2 {
+    font-size: 60px;
+
+    line-height: 0.95;
+
+    margin-top: 25px;
+
+    font-weight: 700;
+}
+
+.about-text {
+    max-width: 700px;
+
+    font-size: 18px;
+
+    line-height: 1.9;
+
+    color: #555;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   HIGHLIGHTS
+========================= */
+
+.design-highlights {
+    padding: 100px 0;
+
+    background: #f5f8f6;
+}
+
+.section-title {
+    margin-bottom: 50px;
+}
+
+.section-title p {
+    color: #168447;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    font-size: 45px;
+
+    margin-top: 10px;
+}
+
+
+.highlight-box {
+    background: white;
+
+    padding: 40px;
+
+    min-height: 250px;
+
+    border-top: 4px solid #168447;
+
+    transition: 0.3s;
+}
+
+.highlight-box:hover {
+    transform: translateY(-8px);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.highlight-box span {
+    color: #168447;
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+.highlight-box h3 {
+    font-size: 25px;
+
+    margin: 25px 0 15px;
+}
+
+.highlight-box p {
+    color: #666;
+
+    line-height: 1.7;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.design-footer {
+    padding: 40px 0;
+
+    background: #123d28;
+
+    color: white;
+}
+
+.design-footer p {
+    font-size: 14px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.design-footer span {
+    font-size: 11px;
+
+    opacity: 0.7;
+}
+
+/* =========================
+   COURSE STRUCTURE
+========================= */
+
+.course-section {
+    background: #f1f8f3;
+    padding: 100px 0;
+}
+
+
+/* HEADING */
+
+.course-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.course-heading p {
+    color: #168447;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.course-heading h2 {
+    color: #222;
+    font-size: 42px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.heading-line {
+    width: 55px;
+    height: 4px;
+    background: #168447;
+    margin: 18px auto 0;
+}
+
+
+/* TABLE BOX */
+
+.table-container {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+
+/* TABLE */
+
+.course-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+
+/* HEADER */
+
+.course-table thead {
+    background: #168447;
+    color: white;
+}
+
+.course-table th {
+    padding: 18px 20px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-align: left;
+}
+
+.course-table th:last-child {
+    text-align: center;
+}
+
+
+/* TABLE CELLS */
+
+.course-table td {
+    padding: 15px 20px;
+
+    border-bottom: 1px solid #e5e5e5;
+
+    color: #444;
+
+    font-size: 15px;
+}
+
+
+/* CODE */
+
+.course-table td:first-child {
+    width: 18%;
+
+    color: #168447;
+
+    font-weight: 600;
+}
+
+
+/* COURSE DESCRIPTION */
+
+.course-table td:nth-child(2) {
+    width: 67%;
+}
+
+
+/* CREDITS */
+
+.course-table td:last-child {
+    width: 15%;
+
+    text-align: center;
+
+    font-weight: 700;
+}
+
+
+/* CATEGORY */
+
+.course-table .category td {
+    background: #e8f3eb;
+
+    color: #168447;
+
+    text-align: center;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    padding: 14px;
+}
+
+
+/* HOVER */
+
+.course-table tbody tr:not(.category):hover {
+    background: #f5faf7;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .course-section {
+        padding: 70px 15px;
+    }
+
+    .course-heading h2 {
+        font-size: 32px;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .course-table {
+        min-width: 650px;
+    }
+
+    .course-table th,
+    .course-table td {
+        padding: 13px 15px;
+    }
+}
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 991px) {
+
+    .design-hero {
+        padding: 80px 0;
+    }
+
+    .design-text {
+        margin-bottom: 60px;
+    }
+
+    .design-text h1 {
+        font-size: 70px;
+    }
+
+    .design-card {
+        min-height: 350px;
+    }
+}
+
+
+@media (max-width: 576px) {
+
+    .design-text h1 {
+        font-size: 55px;
+        letter-spacing: -3px;
+    }
+
+    .design-description {
+        font-size: 15px;
+    }
+
+    .design-card {
+        padding: 40px 30px;
+    }
+
+    .design-card h3 {
+        font-size: 34px;
+    }
+
+    .design-about {
+        padding: 80px 0;
+    }
+
+    .design-about h2 {
+        font-size: 45px;
+        margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+        font-size: 35px;
+    }
+}
+

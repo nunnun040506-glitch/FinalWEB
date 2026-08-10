@@ -1,0 +1,492 @@
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #202820;
+}
+
+section {
+    overflow: hidden;
+}
+
+
+/* =================================
+   HERO
+================================= */
+
+.master-hero {
+
+    min-height: 580px;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 55, 30, 0.93),
+            rgba(0, 90, 48, 0.65),
+            rgba(0, 0, 0, 0.15)
+        ),
+        url("masterrub1.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+}
+
+.hero-label {
+
+    color: #a5e5ba;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    letter-spacing: 4px;
+
+}
+
+.master-hero h1 {
+
+    color: white;
+
+    font-size: clamp(55px, 7vw, 85px);
+
+    font-weight: 800;
+
+    line-height: 1;
+
+    margin: 20px 0;
+
+}
+
+.master-hero h1 span {
+
+    color: #8ee1aa;
+
+}
+
+.master-hero p {
+
+    color: white;
+
+    max-width: 650px;
+
+    font-size: 18px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =================================
+   SECTION TITLES
+================================= */
+
+.section-label {
+
+    color: #08783e;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+}
+
+.master-intro h2,
+.master-programs h2,
+.benefits h2 {
+
+    font-size: clamp(35px, 4vw, 52px);
+
+    font-weight: 800;
+
+    line-height: 1.15;
+
+    margin: 15px 0 25px;
+
+}
+
+.master-intro h2 span,
+.master-programs h2 span,
+.benefits h2 span {
+
+    color: #08783e;
+
+}
+
+
+/* =================================
+   INTRO
+================================= */
+
+.master-intro {
+
+    background: white;
+
+}
+
+.master-intro p {
+
+    color: #68737d;
+
+    font-size: 16px;
+
+    line-height: 1.9;
+
+}
+
+.master-image {
+
+    position: relative;
+
+    padding: 15px;
+
+}
+
+.master-image::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 75%;
+
+    height: 75%;
+
+    right: 0;
+
+    top: 0;
+
+    background: #dff3e7;
+
+}
+
+.master-image img {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    height: 430px;
+
+    object-fit: cover;
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,0.15);
+
+}
+
+
+/* =================================
+   MASTER PROGRAMS
+================================= */
+
+.master-programs {
+
+    background: #f5f8f6;
+
+}
+
+.section-description {
+
+    max-width: 600px;
+
+    margin: auto;
+
+    color: #68737d;
+
+    line-height: 1.7;
+
+}
+
+
+/* =================================
+   MASTER CARD
+================================= */
+
+.master-card {
+
+    background: white;
+
+    height: 100%;
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,0.07);
+
+    transition: 0.35s;
+
+}
+
+.master-card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.13);
+
+}
+
+.master-card-image {
+
+    height: 320px;
+
+    overflow: hidden;
+
+}
+
+.master-card-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: 0.5s;
+
+}
+
+.master-card:hover
+.master-card-image img {
+
+    transform: scale(1.06);
+
+}
+
+.master-card-body {
+
+    padding: 32px;
+
+}
+
+.master-card-body > span {
+
+    color: #08783e;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+.master-card-body h3 {
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+    line-height: 1.25;
+
+    margin: 12px 0 15px;
+
+}
+
+.master-card-body p {
+
+    color: #68737d;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+}
+
+.master-card-body a {
+
+    display: inline-block;
+
+    margin-top: 10px;
+
+    color: #08783e;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+}
+
+.master-card-body a:hover {
+
+    color: #045c2e;
+
+}
+
+
+/* =================================
+   BENEFITS
+================================= */
+
+.benefits {
+
+    background: white;
+
+}
+
+.benefit-card {
+
+    height: 100%;
+
+    padding: 35px 25px;
+
+    background: #f5f8f6;
+
+    border-bottom: 4px solid transparent;
+
+    transition: 0.3s;
+
+}
+
+.benefit-card:hover {
+
+    transform: translateY(-7px);
+
+    border-bottom-color: #08783e;
+
+    background: #eef8f1;
+
+}
+
+.benefit-card i {
+
+    color: #08783e;
+
+    font-size: 38px;
+
+}
+
+.benefit-card h4 {
+
+    font-weight: 800;
+
+    font-size: 19px;
+
+    margin: 18px 0 12px;
+
+}
+
+.benefit-card p {
+
+    color: #68737d;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin: 0;
+
+}
+
+
+/* =================================
+   CTA
+================================= */
+
+.master-cta {
+
+    background: #08783e;
+
+    padding: 90px 0;
+
+}
+
+.master-cta span {
+
+    color: #a9e5bd;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+}
+
+.master-cta h2 {
+
+    color: white;
+
+    font-size: clamp(35px, 5vw, 55px);
+
+    font-weight: 800;
+
+    margin: 15px 0;
+
+}
+
+.master-cta p {
+
+    color: #d8eee0;
+
+    font-size: 17px;
+
+    margin-bottom: 30px;
+
+}
+
+.master-cta .btn {
+
+    border-radius: 0;
+
+    color: #08783e;
+
+    padding: 14px 28px;
+
+    font-weight: 800;
+
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 767px) {
+
+    .master-hero {
+
+        min-height: 500px;
+
+    }
+
+    .master-hero h1 {
+
+        font-size: 55px;
+
+    }
+
+    .master-hero p {
+
+        font-size: 16px;
+
+    }
+
+    .master-image img {
+
+        height: 330px;
+
+    }
+
+    .master-card-image {
+
+        height: 250px;
+
+    }
+
+}
+

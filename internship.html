@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SETEC Institute - Home</title>
+
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <link rel="stylesheet" href="setecstyle.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        .bg-custom-green {
+            background-color: #09a220 !important;
+        }
+
+        /* --- Dropdown Hover Behavior (Desktop) --- */
+        @media (min-width: 992px) {
+            .navbar-nav .nav-item.dropdown:hover > .dropdown-menu {
+                display: block;
+            }
+
+            .dropdown-submenu:hover > .dropdown-menu {
+                display: block;
+            }
+
+            .navbar-nav .dropdown-menu {
+                margin-top: 0;
+            }
+
+            .menu-toggle-btn {
+                display: none !important;
+            }
+        }
+
+        /* --- Multilevel Dropdown Submenu --- */
+        .dropdown-submenu {
+            position: relative;
+        }
+
+        .dropdown-submenu .dropdown-menu {
+            top: 0;
+            left: 100%;
+            margin-top: -1px;
+        }
+
+        .dropdown-submenu > a::after {
+            content: "\f105";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            float: right;
+            margin-left: 0.5rem;
+        }
+
+        /* --- Mobile Rules --- */
+        @media (max-width: 991px) {
+            .navbar-toggler .fa-xmark {
+                display: none;
+            }
+
+            .navbar-toggler:not(.collapsed) .fa-bars {
+                display: none;
+            }
+
+            .navbar-toggler:not(.collapsed) .fa-xmark {
+                display: inline-block;
+            }
+
+            .navbar-nav .dropdown-menu {
+                background-color: transparent !important;
+                border: none !important;
+                padding-left: 1.5rem;
+                box-shadow: none !important;
+            }
+
+            .navbar-nav .dropdown-item {
+                color: rgba(255, 255, 255, 0.75) !important;
+                font-size: 0.88rem;
+                padding: 0.4rem 0;
+            }
+
+            .navbar-nav .dropdown-item:hover,
+            .navbar-nav .dropdown-item:focus {
+                background-color: transparent !important;
+                color: #ffffff !important;
+            }
+
+            .dropdown-submenu .dropdown-menu {
+                position: static !important;
+                float: none;
+                padding-left: 1rem !important;
+            }
+        }
+
+        .mobile-search-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            z-index: 1050;
+        }
+
+        /* --- REDESIGNED MAIN BODY CONTENT --- */
+        .main-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-badge-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #09a220;
+            background-color: rgba(9, 162, 32, 0.08);
+            border: 1px solid rgba(9, 162, 32, 0.25);
+            padding: 6px 16px;
+            border-radius: 50px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Modern Hero Section */
+        .hero {
+            text-align: center;
+            padding: 40px 20px 50px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+            margin-bottom: 50px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #0f172a;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            color: #09a220;
+        }
+
+        .hero p {
+            color: #64748b;
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-primary-custom {
+            background-color: #09a220;
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(9, 162, 32, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #078219;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(9, 162, 32, 0.35);
+            color: #fff;
+        }
+
+        /* Modern Section Title */
+        .section-title {
+            text-align: center;
+            font-size: 1.75rem;
+            color: #0f172a;
+            margin-bottom: 40px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        /* Modern Bordered Program Cards */
+        .program-card {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 36px;
+            margin-bottom: 32px;
+            gap: 40px;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .program-card:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.06);
+        }
+
+        .program-card.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .program-info {
+            flex: 1.2;
+        }
+
+        .program-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .program-icon-box {
+            width: 42px;
+            height: 42px;
+            background: rgba(9, 162, 32, 0.1);
+            color: #09a220;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .program-header h3 {
+            font-size: 1.3rem;
+            color: #0f172a;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.01em;
+        }
+
+        .program-duration {
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .program-desc {
+            font-size: 0.92rem;
+            color: #475569;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .relevant-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px 16px;
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 28px;
+        }
+
+        .courses-grid li {
+            font-size: 0.85rem;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            border: 1px solid #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .courses-grid li::before {
+            content: "✓";
+            color: #09a220;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .btn-learn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-learn:hover {
+            background-color: #0f172a;
+            border-color: #0f172a;
+            color: #ffffff;
+        }
+
+        /* Image Containers */
+        .program-image {
+            flex: 0.9;
+            width: 100%;
+        }
+
+        .img-wrapper {
+            width: 100%;
+            height: 320px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .program-card:hover .img-wrapper img {
+            transform: scale(1.03);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 991px) {
+            .program-card, 
+            .program-card.reverse {
+                flex-direction: column;
+                padding: 24px;
+                gap: 24px;
+            }
+
+            .program-image {
+                width: 100%;
+            }
+
+            .img-wrapper {
+                height: 240px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+    <header class="bg-white py-2 px-3 px-lg-5 shadow-sm position-relative">
+        <div class="container-fluid d-flex align-items-center justify-content-between p-0">
+            <div class="d-flex align-items-center gap-3">
+                <a href="Home.html" class="text-decoration-none">
+                    <img src="setec.png" alt="SETEC Logo" style="height: 50px;" class="img-fluid">
+                </a>
+
+                <button class="navbar-toggler menu-toggle-btn border-0 p-0 text-dark fs-3 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <form class="d-none d-lg-flex ms-1" role="search">
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-light border-end-0">
+                            <i class="fa-solid fa-magnifying-glass text-muted fs-6"></i>
+                        </span>
+                        <input class="form-control bg-light border-start-0" type="search" placeholder="Search..." aria-label="Search" style="max-width: 140px;">
+                        <button class="btn text-white bg-custom-green fw-bold text-uppercase" type="submit">Search</button>
+                    </div>
+                </form>
+
+                <button class="btn text-dark d-lg-none p-1 border-0 fs-4" type="button" data-bs-toggle="collapse" data-bs-target="#mobileSearchBox" aria-expanded="false" aria-controls="mobileSearchBox">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="collapse mobile-search-dropdown d-lg-none" id="mobileSearchBox">
+            <div class="bg-white p-2 border-bottom shadow-sm d-flex justify-content-end">
+                <div style="max-width: 300px;" class="w-100">
+                    <input class="form-control form-control-sm" type="search" placeholder="Search ..." aria-label="Search">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-lg bg-custom-green navbar-dark py-0 px-3 px-lg-5">
+        <div class="container-fluid p-0">
+            <div class="collapse navbar-collapse" id="mobileNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-3 py-2 py-lg-0 w-100">
+
+                    <!-- SETEC INSTITUTE Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white fw-bold d-flex justify-content-between align-items-center" href="Home.html">
+                            SETEC INSTITUTE
+                        </a>
+                        <ul class="dropdown-menu shadow-sm">
+                            <li><a class="dropdown-item" href="Messagefrom.html">Message from director</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold d-flex justify-content-between align-items-center" href="Contact us.html">
+                            CONTACT US
+                        </a>
+                    </li>
+
+                    <!-- ACADEMIC Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white fw-bold d-flex justify-content-between align-items-center" href="Academic.html">
+                            ACADEMIC
+                        </a>
+                        <ul class="dropdown-menu shadow-sm">
+                            <li><a class="dropdown-item" href="asscoidegree.html">ASSOCIATE DEGREE</a></li>
+
+                            <!-- Submenu Bachelor Degree -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item d-flex justify-content-between align-items-center" href="bachlor degree.html">
+                                    BACHELOR DEGREE
+                                </a>
+                                <ul class="dropdown-menu shadow-sm">
+                                    <li><a class="dropdown-item" href="Management Information System.html">Management Information System</a></li>
+                                    <li><a class="dropdown-item" href="design.html">Design</a></li>
+                                    <li><a class="dropdown-item" href="bit bc.html">Business Information System</a></li>
+                                </ul>
+                            </li>
+
+                            <!-- Submenu Master Degree (FIXED) -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item d-flex justify-content-between align-items-center" href="Master Degree.html">
+                                    MASTER DEGREE
+                                </a>
+                                <ul class="dropdown-menu shadow-sm">
+                                    <li><a class="dropdown-item" href="master of information technology.html">Master of Information Technology</a></li>
+                                    <li><a class="dropdown-item" href="Mater-of-Design.html">Master of Design</a></li>
+                                </ul>
+                            </li>
+                            <li><a class="dropdown-item" href="Bridging Course.html">Bridging Course</a></li>
+                            <li><a class="dropdown-item" href="setec-e-learning.html">SETEC's E-Learning</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold d-flex justify-content-between align-items-center" href="internship.html">
+                            INTERNSHIP
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold d-flex justify-content-between align-items-center" href="facilities.html">
+                            FACILITIES
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold" href="aboutus.html">ABOUT US</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold" href="Structure.html">STRUCTURE</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Main Content Container (REDESIGNED) -->
+    <div class="main-container">
+        
+        <div class="page-badge-header">
+            <div class="logo-badge">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Internship Portal</span>
+            </div>
+        </div>
+
+        <section class="hero">
+            <h1>Find a remote internship from<br><span>top tech companies</span></h1>
+            <p>Gain work experience in the comfort of your home and kickstart your career with leading industry partners.</p>
+            <button class="btn-primary-custom">Find me an internship!</button>
+        </section>
+
+        <!-- Programs Section -->
+        <section class="programs">
+            <h2 class="section-title">Explore Our Internship Programs</h2>
+
+            <!-- Program 1 -->
+            <div class="program-card">
+                <div class="program-info">
+                    <div class="program-header">
+                        <div class="program-icon-box">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3>MANAGEMENT INFORMATION SYSTEM</h3>
+                    </div>
+                    <div class="program-duration">Internship Program</div>
+                    <p class="program-desc">
+                        Ready to help optimize business processes, manage key enterprise systems, and drive digital strategy within modern, tech-forward organizations.
+                    </p>
+                    <div class="relevant-title">Relevant courses</div>
+                    <ul class="courses-grid">
+                        <li>Computer Networking</li>
+                        <li>Graphic Design</li>
+                        <li>UX/UI Design</li>
+                        <li>Software Development</li>
+                        <li>Mobile App Development</li>
+                        <li>Web Dev & Database</li>
+                        <li>Studio Multimedia</li>
+                        <li>Studio Photography</li>
+                        <li>2D & 3D Animation</li>
+                    </ul>
+                    <a href="#" class="btn-learn">Learn more <i class="fa-solid fa-arrow-right fs-12 ms-1"></i></a>
+                </div>
+                <div class="program-image">
+                    <div class="img-wrapper">
+                        <img src="b170f38632dd8804206fccaef4916240.jpg" alt="MANAGEMENT INFORMATION SYSTEM">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Program 2 -->
+            <div class="program-card reverse">
+                <div class="program-info">
+                    <div class="program-header">
+                        <div class="program-icon-box">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <h3>DESIGN</h3>
+                    </div>
+                    <div class="program-duration">Internship Program</div>
+                    <p class="program-desc">
+                        Turn ideas into impactful visual experiences, sharpen your practical design skills, and collaborate on real-world projects with experienced creative teams.
+                    </p>
+                    <div class="relevant-title">Relevant courses</div>
+                    <ul class="courses-grid">
+                        <li>Interior Design</li>
+                        <li>Architectural Design</li>
+                        <li>Furniture & Product</li>
+                        <li>Urban Planning</li>
+                        <li>Engineering Design</li>
+                        <li>Material for Design</li>
+                        <li>Graphic Design</li>
+                        <li>Computer Design</li>
+                        <li>2D & 3D Animation</li>
+                    </ul>
+                    <a href="#" class="btn-learn">Learn more <i class="fa-solid fa-arrow-right fs-12 ms-1"></i></a>
+                </div>
+                <div class="program-image">
+                    <div class="img-wrapper">
+                        <img src="interior design.jpg" alt="DESIGN">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Program 3 -->
+            <div class="program-card">
+                <div class="program-info">
+                    <div class="program-header">
+                        <div class="program-icon-box">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3>BUSINESS INFORMATION TECHNOLOGY</h3>
+                    </div>
+                    <div class="program-duration">Internship Program</div>
+                    <p class="program-desc">
+                        Apply data analytics, system optimization, and technology strategies to solve complex, real-world business challenges.
+                    </p>
+                    <div class="relevant-title">Relevant courses</div>
+                    <ul class="courses-grid">
+                        <li>Digital Marketing</li>
+                        <li>Accounting</li>
+                        <li>Business TAX</li>
+                        <li>Graphic Design</li>
+                        <li>Studio Multimedia</li>
+                        <li>UX/UI Design</li>
+                        <li>3D Animation</li>
+                        <li>Web Development</li>
+                        <li>Programming & Database</li>
+                    </ul>
+                    <a href="#" class="btn-learn">Learn more <i class="fa-solid fa-arrow-right fs-12 ms-1"></i></a>
+                </div>
+                <div class="program-image">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Business Information Technology">
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <!-- Footer -->
+<footer class="bg-custom-green text-white mt-auto pt-3 pb-2">
+        <!-- Banner Heading Text -->
+        <div class="text-center py-2 mb-2">
+            <h2 class="footer-banner-text m-0">Excellent Tertiary Education 2014</h2>
+        </div>
+
+        <div class="container px-3 px-lg-5">
+            <div class="row">
+                <!-- Follow Us -->
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold mb-3 small text-uppercase">FOLLOW US</h6>
+                    <div class="d-flex gap-2">
+                        <a href="https://www.facebook.com/share/18bnV7jSqN/?mibextid=wwXIfr"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                           style="width: 30px; height: 30px; font-size: 0.75rem;">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://youtube.com/@setecinstitute7131?si=fY9OnrxD4KfbiHPn"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                           style="width: 30px; height: 30px; font-size: 0.75rem;">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Our Services -->
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold mb-3 small text-uppercase">OUR SERVICES</h6>
+                    <ul class="list-unstyled mb-0" style="font-size: 0.8rem;">
+                        <li class="mb-1"><a href="foundation-year.html" class="text-white-50 text-decoration-none"><a>FOUNDATION YEAR</a></strong></a></li>
+                        <li class="mb-1"><a href="asscoidegree.html" class="text-white-50 text-decoration-none"><a>ASSOCIATE DEGREE</a></strong></li>
+                        <li class="mb-1"><a href="bachelor-degree.html" class="text-white-50 text-decoration-none"><a>BACHELOR DEGREE</a></strong></a></li>
+                        <li class="mb-1"><a href="Master Degree.html" class="text-white-50 text-decoration-none"><a>MASTER DEGREE</a></strong></a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Us -->
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold mb-3 small text-uppercase">CONTACT US</h6>
+                    <p class="mb-1 text-white-50" style="font-size: 0.8rem;"><p>Tel / Fax: 023 880612</p></strong></p>
+                    <p class="mb-1 text-white-50" style="font-size: 0.8rem;"><p>Mobile: 010 880612, 011 600619, 012 395190, 013 880612, 016 229514</p></strong></p>
+                    <p class="mb-1 text-white-50" style="font-size: 0.8rem;"><p>E-mail: info@setecu.com</p></strong></p>
+                    <p class="mb-1 text-white-50" style="font-size: 0.8rem;"><p>Address: No. 86A, Street 110, Russian Federation Boulevard, Sangkat Teuk Laak I, Khan Toul Kork, Phnom Penh, Cambodia</p></strong></p>
+                </div>
+            </div>
+
+            <!-- Login Link Bottom -->
+            <div class="border-top border-white border-opacity-25 mt-2 pt-2 text-center">
+                <a href="login.html" class="text-white-50 text-decoration-none login-link" style="font-size: 0.8rem;">
+                    <i class="fa-solid fa-right-to-bracket me-1"></i> Login
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Navigation Handler Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Enable mobile submenus toggling on click
+            document.querySelectorAll('.dropdown-submenu > a').forEach(function (element) {
+                element.addEventListener('click', function (e) {
+                    if (window.innerWidth < 992) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        let subMenu = this.nextElementSibling;
+                        if (subMenu) {
+                            subMenu.classList.toggle('show');
+                        }
+                    }
+                });
+            });
+
+            // Navigation redirect handler for top-level dropdown links with href
+            document.querySelectorAll('.navbar-nav .dropdown > a').forEach(function (element) {
+                element.addEventListener('click', function (e) {
+                    let href = this.getAttribute('href');
+                    if (window.innerWidth >= 992 && href && href !== '#' && href !== 'javascript:void(0);') {
+                        window.location.href = href;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SETEC Institute | Programs</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <link rel="stylesheet" href="setecstyle.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7f5;
+            color: #333;
+        }
+
+        .bg-custom-green {
+            background-color: #09a220 !important;
+        }
+
+        /* --- Dropdown Hover Behavior (Desktop) --- */
+        @media (min-width: 992px) {
+            .navbar-nav .nav-item.dropdown:hover > .dropdown-menu {
+                display: block;
+            }
+
+            .dropdown-submenu:hover > .dropdown-menu {
+                display: block;
+            }
+
+            .navbar-nav .dropdown-menu {
+                margin-top: 0;
+            }
+
+            .menu-toggle-btn {
+                display: none !important;
+            }
+        }
+
+        /* --- Multilevel Dropdown Submenu --- */
+        .dropdown-submenu {
+            position: relative;
+        }
+
+        .dropdown-submenu .dropdown-menu {
+            top: 0;
+            left: 100%;
+            margin-top: -1px;
+        }
+
+        .dropdown-submenu > a::after {
+            content: "\f105";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            float: right;
+            margin-left: 0.5rem;
+        }
+
+        /* --- Mobile Rules --- */
+        @media (max-width: 991px) {
+            .navbar-toggler .fa-xmark {
+                display: none;
+            }
+
+            .navbar-toggler:not(.collapsed) .fa-bars {
+                display: none;
+            }
+
+            .navbar-toggler:not(.collapsed) .fa-xmark {
+                display: inline-block;
+            }
+
+            .navbar-nav .dropdown-menu {
+                background-color: transparent !important;
+                border: none !important;
+                padding-left: 1.5rem;
+                box-shadow: none !important;
+            }
+
+            .navbar-nav .dropdown-item {
+                color: rgba(255, 255, 255, 0.75) !important;
+                font-size: 0.88rem;
+                padding: 0.4rem 0;
+            }
+
+            .navbar-nav .dropdown-item:hover,
+            .navbar-nav .dropdown-item:focus {
+                background-color: transparent !important;
+                color: #ffffff !important;
+            }
+
+            .dropdown-submenu .dropdown-menu {
+                position: static !important;
+                float: none;
+                padding-left: 1rem !important;
+            }
+        }
+
+        .mobile-search-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            z-index: 1050;
+        }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .bg-custom-green {
+      background-color: #09a220 !important;
+    }
+
+    /* --- Multilevel Dropdown Submenu --- */
+    .dropdown-submenu {
+      position: relative;
+    }
+
+    .dropdown-submenu .dropdown-menu {
+      top: 0;
+      left: 100%;
+      margin-top: -1px;
+    }
+
+    @media (min-width: 992px) {
+      .dropdown-submenu:hover > .dropdown-menu {
+        display: block;
+      }
+    }
+
+    .dropdown-submenu > a::after {
+      content: "\f105";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      float: right;
+      margin-left: 0.5rem;
+    }
+
+    @media (max-width: 991px) {
+      .navbar-toggler .fa-xmark {
+        display: none;
+      }
+      .navbar-toggler:not(.collapsed) .fa-bars {
+        display: none;
+      }
+      .navbar-toggler:not(.collapsed) .fa-xmark {
+        display: inline-block;
+      }
+      .navbar-nav .dropdown-menu {
+        background-color: transparent !important;
+        border: none !important;
+        padding-left: 1.5rem;
+        box-shadow: none !important;
+      }
+
+      .navbar-nav .dropdown-item {
+        color: rgba(255, 255, 255, 0.75) !important;
+        font-size: 0.88rem;
+        padding: 0.4rem 0;
+      }
+
+      .navbar-nav .dropdown-item:hover,
+      .navbar-nav .dropdown-item:focus {
+        background-color: transparent !important;
+        color: #ffffff !important;
+      }
+
+      .dropdown-submenu .dropdown-menu {
+        position: static !important;
+        float: none;
+        padding-left: 1rem !important;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .menu-toggle-btn {
+        display: none !important;
+      }
+    }
+
+    .mobile-search-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      z-index: 1050;
+    }
+
+    /* --- Program Section & Cards Styling --- */
+    .program-section {
+      padding: 40px 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #444;
+    }
+
+    .section-header h3 {
+      color: #09a220;
+      font-weight: bold;
+      margin-top: 25px;
+    }
+
+    .program-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .program-header h3 {
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .view-all-link {
+      color: #09a220;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .view-all-link:hover {
+      text-decoration: underline;
+    }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .program-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .program-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .program-img img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .program-body {
+      padding: 20px;
+    }
+
+    .program-body h4 {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .program-body p {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+
+    .read-more {
+      color: #09a220;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+
+    /* --- Statistics Counter Bar --- */
+    .stats-bar {
+      background-color: #09a220;
+      color: white;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      padding: 40px 5%;
+      text-align: center;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      border-right: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-icon {
+      font-size: 32px;
+      opacity: 0.9;
+    }
+
+    .stat-number {
+      font-size: 28px;
+      font-weight: bold;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #dddddd;
+    }
+
+    /* --- Footer Banner --- */
+    .footer-banner {
+      background-color: #088b1b;
+      color: white;
+      text-align: center;
+      padding: 12px 0;
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+    }
+
+    /* --- TOP HEADER --- */
+    .top-bar {
+      background-color: #ffffff;
+      padding: 10px 50px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .top-bar img {
+      height: 50px;
+    }
+
+    /* --- NAVBAR --- */
+    .navbar {
+      background-color: #007a3d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 50px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover {
+      background-color: #005c2e;
+    }
+
+    .flags {
+      display: flex;
+      gap: 5px;
+    }
+
+    .flags img {
+      width: 24px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* --- BODY (PICTURE SECTION) --- */
+    .body-content-image {
+      width: 100%;
+      max-width: 1200px;
+      margin: 20px auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .body-content-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    /* --- SLOGAN BAR --- */
+    .slogan-bar {
+      background-color: #007a3d;
+      color: white;
+      text-align: center;
+      padding: 12px 0;
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    /* --- FOOTER --- */
+    .footer {
+      background-color: #005c2e;
+      color: white;
+      padding: 30px 50px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .footer-col h4 {
+      font-size: 14px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      border-bottom: 2px solid #007a3d;
+      padding-bottom: 5px;
+      display: inline-block;
+    }
+
+    .social-icons a {
+      color: white;
+      font-size: 18px;
+      margin-right: 10px;
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid white;
+      text-align: center;
+      line-height: 30px;
+      text-decoration: none;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .footer-col p {
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .login-btn {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .login-btn a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+    <header class="bg-white py-2 px-3 px-lg-5 shadow-sm position-relative">
+        <div class="container-fluid d-flex align-items-center justify-content-between p-0">
+            <div class="d-flex align-items-center gap-3">
+                <a href="Home.html" class="text-decoration-none">
+                    <img src="setec.png" alt="SETEC Logo" style="height: 50px;" class="img-fluid">
+                </a>
+
+                <button class="navbar-toggler menu-toggle-btn border-0 p-0 text-dark fs-3 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <form class="d-none d-lg-flex ms-1" role="search">
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-light border-end-0">
+                            <i class="fa-solid fa-magnifying-glass text-muted fs-6"></i>
+                        </span>
+                        <input class="form-control bg-light border-start-0" type="search" placeholder="Search..." aria-label="Search" style="max-width: 140px;">
+                        <button class="btn text-white bg-custom-green fw-bold text-uppercase" type="submit">Search</button>
+                    </div>
+                </form>
+
+                <button class="btn text-dark d-lg-none p-1 border-0 fs-4" type="button" data-bs-toggle="collapse" data-bs-target="#mobileSearchBox" aria-expanded="false" aria-controls="mobileSearchBox">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="collapse mobile-search-dropdown d-lg-none" id="mobileSearchBox">
+            <div class="bg-white p-2 border-bottom shadow-sm d-flex justify-content-end">
+                <div style="max-width: 300px;" class="w-100">
+                    <input class="form-control form-control-sm" type="search" placeholder="Search ..." aria-label="Search">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-lg bg-custom-green navbar-dark py-0 px-3 px-lg-5">
+        <div class="container-fluid p-0">
+            <div class="collapse navbar-collapse" id="mobileNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-3 py-2 py-lg-0 w-100">
+
+                    <!-- SETEC INSTITUTE Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white fw-bold d-flex justify-content-between align-items-center" href="Home.html">
+                            SETEC INSTITUTE
+                        </a>
+                        <ul class="dropdown-menu shadow-sm">
+                            <li><a class="dropdown-item" href="Messagefrom.html">Message from director</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold d-flex justify-content-between align-items-center" href="Contact us.html">
+                            CONTACT US
+                        </a>
+                    </li>
+
+                    <!-- ACADEMIC Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white fw-bold d-flex justify-content-between align-items-center" href="Academic.html">
+                            ACADEMIC
+                        </a>
+                        <ul class="dropdown-menu shadow-sm">
+                            <li><a class="dropdown-item" href="asscoidegree.html">ASSOCIATE DEGREE</a></li>
+
+                            <!-- Submenu Bachelor Degree -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item d-flex justify-content-between align-items-center" href="bachlor degree.html">
+                                    BACHELOR DEGREE
+                                </a>
+                                <ul class="dropdown-menu shadow-sm">
+                                    <li><a class="dropdown-item" href="Management Information System.html">Management Information System</a></li>
+                                    <li><a class="dropdown-item" href="design.html">Design</a></li>
+                                    <li><a class="dropdown-item" href="bit bc.html">Business Information System</a></li>
+                                </ul>
+                            </li>
+
+                            <!-- Submenu Master Degree (FIXED) -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item d-flex justify-content-between align-items-center" href="Master Degree.html">
+                                    MASTER DEGREE
+                                </a>
+                                <ul class="dropdown-menu shadow-sm">
+                                    <li><a class="dropdown-item" href="master of information technology.html">Master of Information Technology</a></li>
+                                    <li><a class="dropdown-item" href="Mater-of-Design.html">Master of Design</a></li>
+                                </ul>
+                            </li>
+                            <li><a class="dropdown-item" href="Bridging Course.html">Bridging Course</a></li>
+                            <li><a class="dropdown-item" href="setec-e-learning.html">SETEC's E-Learning</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold d-flex justify-content-between align-items-center" href="internship.html">
+                            INTERNSHIP
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold d-flex justify-content-between align-items-center" href="facilities.html">
+                            FACILITIES
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold" href="aboutus.html">ABOUT US</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold" href="Structure.html">STRUCTURE</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+  <!-- BODY CONTENT IMAGE ONLY -->
+  <main class="body-content-image">
+    <!-- Replace this src with your specific image link -->
+    <img src="https://www.setecu.com/images/associate/ASS_MIS_24.jpg" alt="SETEC Academic Programs">
+  </main>
+   <main class="body-content-image">
+    <!-- Replace this src with your specific image link -->
+    <img src="https://www.setecu.com/images/associate/ASS_Design_24.jpg" alt="SETEC Academic Programs">
+  </main>
+  <!-- SLOGAN -->
+  <div class="slogan-bar">
+    Excellent Tertiary Education 2014
+  </div>
+
+ <footer class="bg-custom-green text-white mt-auto pt-3 pb-2">
+        <!-- Banner Heading Text -->
+        <div class="text-center py-2 mb-2">
+            <h2 class="footer-banner-text m-0">Excellent Tertiary Education 2014</h2>
+        </div>
+
+        <div class="container px-3 px-lg-5">
+            <div class="row">
+                <!-- Follow Us -->
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold mb-3 small text-uppercase">FOLLOW US</h6>
+                    <div class="d-flex gap-2">
+                        <a href="https://www.facebook.com/share/18bnV7jSqN/?mibextid=wwXIfr"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                           style="width: 30px; height: 30px; font-size: 0.75rem;">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://youtube.com/@setecinstitute7131?si=fY9OnrxD4KfbiHPn"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                           style="width: 30px; height: 30px; font-size: 0.75rem;">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Our Services -->
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold mb-3 small text-uppercase">OUR SERVICES</h6>
+                    <ul class="list-unstyled mb-0" style="font-size: 0.8rem;">
+                        <li class="mb-1"><a href="foundation-year.html" class="text-white-50 text-decoration-none"><a>FOUNDATION YEAR</a></strong></a></li>
+                        <li class="mb-1"><a href="asscoidegree.html" class="text-white-50 text-decoration-none"><a>ASSOCIATE DEGREE</a></strong></li>
+                        <li class="mb-1"><a href="bachelor-degree.html" class="text-white-50 text-decoration-none"><a>BACHELOR DEGREE</a></strong></a></li>
+                        <li class="mb-1"><a href="Master Degree.html" class="text-white-50 text-decoration-none"><a>MASTER DEGREE</a></strong></a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Us -->
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold mb-3 small text-uppercase">CONTACT US</h6>
+                    <p class="mb-1 text-white-50" style="font-size: 0.8rem;"><p>Tel / Fax: 023 880612</p></strong></p>
+                    <p class="mb-1 text-white-50" style="font-size: 0.8rem;"><p>Mobile: 010 880612, 011 600619, 012 395190, 013 880612, 016 229514</p></strong></p>
+                    <p class="mb-1 text-white-50" style="font-size: 0.8rem;"><p>E-mail: info@setecu.com</p></strong></p>
+                    <p class="mb-1 text-white-50" style="font-size: 0.8rem;"><p>Address: No. 86A, Street 110, Russian Federation Boulevard, Sangkat Teuk Laak I, Khan Toul Kork, Phnom Penh, Cambodia</p></strong></p>
+                </div>
+            </div>
+
+            <!-- Login Link Bottom -->
+            <div class="border-top border-white border-opacity-25 mt-2 pt-2 text-center">
+                <a href="login.html" class="text-white-50 text-decoration-none login-link" style="font-size: 0.8rem;">
+                    <i class="fa-solid fa-right-to-bracket me-1"></i> Login
+                </a>
+            </div>
+        </div>
+    </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
